@@ -1,0 +1,8 @@
+- type: soundCollection
+  id: Knuckles
+  files:
+  - /Audio/_Orbitra/Weapons/knuckle1.ogg
+  - /Audio/_Orbitra/Weapons/knuckle2.ogg
+  - /Audio/_Orbitra/Weapons/knuckle3.ogg
+  - /Audio/_Orbitra/Weapons/knuckle4.ogg
+  - /Audio/_Orbitra/Weapons/knuckle5.ogg

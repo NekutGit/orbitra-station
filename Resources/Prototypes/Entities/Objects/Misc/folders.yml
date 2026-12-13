@@ -554,3 +554,18 @@
   - type: StealTarget
     stealGroup:
     - BoxFolderQmClipboard
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierCargoIDCard
+      - SyndicateResearchSpecifierFultonBeacon
+      - SyndicateResearchSpecifierHandheldGPSBasic
+      - SyndicateResearchSpecifierHandheldMassScanner
+      - SyndicateResearchSpecifierProximitySensor
+      - SyndicateResearchSpecifierTelecomServerCircuitboard
+      - SyndicateResearchSpecifierMailingUnitElectronics
+      - SyndicateResearchSpecifierFlatpackerMachineCircuitboard
+    researchUnlockId: UplinkSyndieClipboard
+    researchAnnouncementString: research-announcement-syndie-clipboard
+  # Orbitra edit end

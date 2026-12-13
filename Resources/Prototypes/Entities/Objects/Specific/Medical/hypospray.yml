@@ -74,6 +74,21 @@
     maxFillLevels: 6
     fillBaseName: hypo_fill
     solutionName: hypospray
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierJetInjector
+      - SyndicateResearchSpecifierSprayPainter
+      - SyndicateResearchSpecifierMultitool
+      - SyndicateResearchSpecifierHandheldHealthAnalyzer
+      - SyndicateResearchSpecifierIngotSilver
+      - SyndicateResearchSpecifierChemDispenserCircuitboard
+      - SyndicateResearchSpecifierChemMasterMachineCircuitboard
+      - SyndicateResearchSpecifierDropper
+    researchUnlockId: UplinkAdvancedGorlexHypospray
+    researchAnnouncementString: research-announcement-advanced-gorlex-hypospray
+  # Orbitra edit end
 
 - type: entity
   parent: [BaseHypospray, BaseSyndicateContraband]

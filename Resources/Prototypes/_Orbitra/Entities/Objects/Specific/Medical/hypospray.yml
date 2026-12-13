@@ -1,0 +1,30 @@
+- type: entity
+  parent: [BaseHypospray, BaseSyndicateContraband]
+  id: SyndiAdvancedGorlexHypo
+  name: advanced gorlex hypospray
+  description: A sterile injector for rapid administration of drugs. Reverse-engineered from NanoTrasen's most updated designs, this state of the art medical device boasts a higher delivery yield per injection.
+  components:
+  - type: Sprite
+    sprite: _Orbitra/Objects/Specific/Medical/advancedgorlexhypospray.rsi
+    layers:
+      - state: hypo
+        map: ["enum.SolutionContainerLayers.Base"]
+      - state: hypo_fill1
+        map: ["enum.SolutionContainerLayers.Fill"]
+        visible: false
+  - type: Item
+    sprite: _Orbitra/Objects/Specific/Medical/advancedgorlexhypospray.rsi
+  - type: Solution
+    solution:
+      maxVol: 30
+  - type: SolutionContainerVisuals
+    maxFillLevels: 8
+    fillBaseName: hypo_fill
+    solutionName: hypospray
+  - type: Injector
+    solutionName: hypospray
+    currentTransferAmount: 10
+    activeModeProtoId: HyposprayDynamicMode
+    allowedModes:
+    - HyposprayDynamicMode
+    - HyposprayInjectMode

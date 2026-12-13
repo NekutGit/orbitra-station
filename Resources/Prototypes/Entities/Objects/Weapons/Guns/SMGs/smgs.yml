@@ -291,6 +291,20 @@
     steps: 6
     zeroVisible: true
   - type: Appearance
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierFultonBeacon
+      - SyndicateResearchSpecifierArtifactCrusherMachineCircuitboard
+      - SyndicateResearchSpecifierClothingEyesHudSecurity
+      - SyndicateResearchSpecifierSawElectric
+      - SyndicateResearchSpecifierAPCSMESSubstationElectronics
+      - SyndicateResearchSpecifierThrusterMachineCircuitboard
+      - SyndicateResearchSpecifierKnife
+    researchUnlockId: UplinkWt551Compact
+    researchAnnouncementString: research-announcement-wt551-compact
+  # Orbitra edit end
 
 - type: entity
   name: brown briefcase

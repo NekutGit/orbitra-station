@@ -1,0 +1,9 @@
+- type: cargoAccount
+  id: Syndicate
+  name: cargo-account-syndicate-name
+  code: cargo-account-syndicate-code
+  color: "#680f15"
+  radioChannel: Syndicate
+  acquisitionSlip: PaperAcquisitionSlipSyndicate
+  # Orbitra-Edit: скрывает счёт Синдиката в обычных консолях.
+  invisible: true

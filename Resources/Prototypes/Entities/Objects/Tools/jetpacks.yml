@@ -173,6 +173,18 @@
   - type: StealTarget
     stealGroup:
     - JetpackCaptainFilled
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierClothingOuterArmorImprovised
+      - SyndicateResearchSpecifierThrusterMachineCircuitboard
+      - SyndicateResearchSpecifierClothingShoesBootsMoon
+      - SyndicateResearchSpecifierSheetPlasteel
+      - SyndicateResearchSpecifierClothingShoesBootsJump
+    researchUnlockId: UplinkJetpackSpeedster
+    researchAnnouncementString: research-announcement-speedster-jetpack
+  # Orbitra edit end
 
 # Filled captain
 - type: entity

@@ -1,0 +1,76 @@
+# Orbitra-Edit - промежуточные параметры фонаря шлема.
+- type: entity
+  abstract: true
+  id: ClothingHeadLightParamsIntermediate
+  components:
+  - type: PointLight
+    radius: 5
+    energy: 2
+
+- type: entity
+  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase, ClothingHeadLightParamsIntermediate, BaseSyndicateContraband ] # Orbitra
+  id: ClothingHeadHelmetHardsuitUltima
+  name: cybersun ultima hardsuit helmet
+  description: An experimental hardsuit helmet for the Syndicate.
+  components:
+    - type: Sprite
+      sprite: _Orbitra/Clothing/Head/Hardsuits/syndicate-experimental-hardsuit.rsi
+      layers:
+        - state: icon
+        - state: icon-flash
+          visible: false
+          shader: unshaded
+          map: [ "light" ]
+    - type: HandheldLight
+      addPrefix: false
+    - type: ToggleableVisuals
+      spriteLayer: light
+      clothingVisuals:
+        head:
+          - state: on-equipped-HELMET
+            shader: shaded
+        head-vox:
+          - state: on-equipped-HELMET-vox
+            shader: shaded
+        head-vulpkanin:
+          - state: on-equipped-HELMET
+            shader: shaded
+        head-reptilian:
+          - state: on-equipped-HELMET
+            shader: shaded
+        head-dog:
+          - state: on-equipped-HELMET-dog
+            shader: shaded
+        # Starlight - Start
+        head-avali:
+          - state: on-equipped-HELMET-avali
+            shader: shaded
+        head-resomi:
+          - state: on-equipped-HELMET
+            shader: shaded
+        # Starlight - End
+    - type: Clothing
+      clothingVisuals:
+        head:
+          - state: off-equipped-HELMET
+        head-vox:
+          - state: off-equipped-HELMET-vox
+        head-vulpkanin:
+          - state: off-equipped-HELMET
+        head-reptilian:
+          - state: off-equipped-HELMET
+        head-dog:
+          - state: off-equipped-HELMET-dog
+        head-avali:
+          - state: off-equipped-HELMET-avali
+        head-resomi:
+          - state: off-equipped-HELMET-resomi
+    - type: PointLight
+      color: "#50ff50" # Starlight
+    - type: PressureProtection
+      highPressureMultiplier: 0.1
+      lowPressureMultiplier: 1000
+    - type: Tag
+      tags:
+        - CorgiWearable
+        - WhitelistChameleon

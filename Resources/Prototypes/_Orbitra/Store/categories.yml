@@ -1,0 +1,4 @@
+- type: storeCategory
+  id: UplinkResearch
+  name: store-category-research
+  priority: 10

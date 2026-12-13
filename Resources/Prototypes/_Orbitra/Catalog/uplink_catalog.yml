@@ -1,0 +1,343 @@
+# Ammo
+- type: listing
+  id: UplinkMagazinePistolWt550
+  name: uplink-pistol-magazine-wt550-name
+  description: uplink-pistol-magazine-wt550-desc
+  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/smg_mag_top_mounted.rsi, state: base }
+  productEntity: MagazinePistolSubMachineGunTopMounted
+  cost:
+    Telecrystal: 10
+  categories:
+    - UplinkAmmo
+
+# Research
+- type: listing
+  id: UplinkResearchAnalyzer
+  name: uplink-research-analyzer-name
+  description: uplink-research-analyzer-desc
+  productEntity: ResearchAnalyzer
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkSyndicateTacticalLaser
+  name: uplink-syndicate-tactical-laser-name
+  description: uplink-syndicate-tactical-laser-desc
+  productEntity: WeaponLaserSyndicateTacticalLaser
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 25
+  cost:
+    Telecrystal: 35
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkTeleportationRelay
+  name: uplink-teleportation-relay-name
+  description: uplink-teleportation-relay-desc
+  productEntity: TeleportationRelay
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 30
+  cost:
+    Telecrystal: 40
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkClothingShoesBootsMagSyndieAdvanced
+  name: uplink-clothing-shoes-boots-mag-syndie-advanced-name
+  description: uplink-clothing-shoes-boots-mag-syndie-advanced-desc
+  productEntity: ClothingShoesBootsMagSyndieAdvanced
+  cost:
+    Telecrystal: 25
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkAccessHijacker
+  name: uplink-access-hijacker-name
+  description: uplink-access-hijacker-desc
+  productEntity: AccessHijacker
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 15
+  cost:
+    Telecrystal: 25
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkClothingOuterHardsuitUltima
+  name: uplink-clothing-outer-hardsuit-ultima-name
+  description: uplink-clothing-outer-hardsuit-ultima-desc
+  productEntity: ClothingOuterHardsuitUltima
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 55
+  cost:
+    Telecrystal: 66
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkWeaponLaserTaipanRevolver
+  name: uplink-weapon-laser-taipan-name
+  description: uplink-weapon-laser-taipan-desc
+  productEntity: WeaponLaserTaipanRevolver
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 40
+  cost:
+    Telecrystal: 50
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkWeaponLaserIncinerator
+  name: uplink-weapon-laser-incinerator-name
+  description: uplink-weapon-laser-incinerator-desc
+  productEntity: WeaponLaserIncinerator
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 50
+  cost:
+    Telecrystal: 60
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkWt551Compact
+  name: uplink-wt551-compact-name
+  description: uplink-wt551-compact-desc
+  icon: { sprite: /Textures/_Orbitra/Objects/Weapons/Guns/SMGs/syndicate-wt551.rsi, state: icon }
+  productEntity: WeaponSubMachineGunWt551Compact
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 50
+  cost:
+    Telecrystal: 70
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkAdvancedGorlexHypospray
+  name: uplink-advanced-gorlex-hypospray-name
+  description: uplink-advanced-gorlex-hypospray-desc
+  productEntity: SyndiAdvancedGorlexHypo
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 15
+  cost:
+    Telecrystal: 25
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkJetpackSpeedster
+  name: uplink-jetpack-speedster-name
+  description: uplink-jetpack-speedster-desc
+  productEntity: JetpackSpeedsterFilled
+  cost:
+    Telecrystal: 25
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkPersonaHologramGenerator
+  name: uplink-persona-hologram-generator-name
+  description: uplink-persona-hologram-generator-desc
+  productEntity: PersonaHologramGenerator
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 15
+  cost:
+    Telecrystal: 20
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkSyndieClipboard
+  name: uplink-syndie-clipboard-name
+  description: uplink-syndie-clipboard-desc
+  productEntity: BoxFolderSyndieClipboard
+  cost:
+    Telecrystal: 80
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkSyndieEnergyShotgun
+  name: uplink-syndie-energy-shotgun-name
+  description: uplink-syndie-energy-shotgun-desc
+  productEntity: WeaponSyndieEnergyShotgun
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 40
+  cost:
+    Telecrystal: 50
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkGlovesKnuckleDustersStimulant
+  name: uplink-gloves-knuckle-dusters-stimulant-name
+  description: uplink-gloves-knuckle-dusters-stimulant-desc
+  productEntity: ClothingHandsKnuckleDustersStimulant
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 35
+  cost:
+    Telecrystal: 45
+  categories:
+    - UplinkResearch
+  conditions:
+    - !type:ResearchCondition
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+    - !type:BuyerWhitelistCondition
+      blacklist:
+        components:
+          - SurplusBundle

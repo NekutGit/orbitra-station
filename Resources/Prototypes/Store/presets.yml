@@ -17,6 +17,8 @@
     - UplinkJob
     - UplinkPointless
     - UplinkObjective
+    # Orbitra-Edit
+    - UplinkResearch
     currencyWhitelist:
     - Telecrystal
     balance:

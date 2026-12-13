@@ -570,6 +570,20 @@
   - type: StealTarget
     stealGroup:
     - ClothingHandsKnuckleDustersQM
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierJetInjector
+      - SyndicateResearchSpecifierDropper
+      - SyndicateResearchSpecifierBrutepack
+      - SyndicateResearchSpecifierClothingEyesGlassesChemical
+      - SyndicateResearchSpecifierAppraisalTool
+      - SyndicateResearchSpecifierButchCleaver
+      - SyndicateResearchSpecifierHandheldHealthAnalyzer
+    researchUnlockId: UplinkGlovesKnuckleDustersStimulant
+    researchAnnouncementString: research-announcement-gloves-knuckle-dusters-stimulant
+  # Orbitra edit end
 
 - type: entity
   parent: [ClothingHandsBase, BaseSyndicateContraband]

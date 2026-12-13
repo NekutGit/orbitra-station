@@ -16,6 +16,20 @@
   - type: StealTarget
     stealGroup:
     - HandTeleporter
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierAnomalyCore
+      - SyndicateResearchSpecifierFireExtinguisher
+      - SyndicateResearchSpecifierClothingEyesGlassesMeson
+      - SyndicateResearchSpecifierClothingHandsGlovesColorYellow
+      - SyndicateResearchSpecifierRCD
+      - SyndicateResearchSpecifierAntiPoisonMedipen
+      - SyndicateResearchSpecifierCautery
+    researchUnlockId: UplinkTeleportationRelay
+    researchAnnouncementString: research-announcement-teleportation-relay
+  # Orbitra edit end
 
 - type: entity
   id: HandTeleporterAdmeme

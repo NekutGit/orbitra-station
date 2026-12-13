@@ -1,0 +1,41 @@
+- type: entity
+  parent: [ClothingOuterHardsuitBase, BaseSyndicateContraband]
+  id: ClothingOuterHardsuitUltima
+  name: cybersun ultima hardsuit
+  description: A highly advanced hardsuit, that definitely doesn't have a user centered design. Capable of repetitive self-destructs. Cybersun is not liable for any damages that may result from usage of the suit.
+  components:
+    - type: Sprite
+      sprite: _Orbitra/Clothing/OuterClothing/Hardsuits/syndicate-experimental-hardsuit.rsi
+    - type: Clothing
+      sprite: _Orbitra/Clothing/OuterClothing/Hardsuits/syndicate-experimental-hardsuit.rsi
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHelmetHardsuitUltima
+    - type: ClothingSpeedModifier
+      walkModifier: 0.8
+      sprintModifier: 0.8
+    # hardsuit stuff
+    - type: PressureProtection
+      highPressureMultiplier: 0.6
+      lowPressureMultiplier: 1000
+    - type: TemperatureProtection
+      coefficient: 0.01
+    - type: FireProtection
+      reduction: 1
+    - type: ExplosionResistance
+      damageCoefficient: 0.05
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.2
+          Slash: 0.4
+          Piercing: 0.7
+          Radiation: 0.05
+          Heat: 0.35
+          Caustic: 0.05
+    - type: UltimaHardsuit
+    - type: EmpResistance
+      strengthMultiplier: 0
+    - type: Tag
+      tags:
+        - CorgiWearable
+        - WhitelistChameleon

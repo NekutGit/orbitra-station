@@ -73,6 +73,21 @@
   - type: StealTarget
     stealGroup:
     - CaptainIDCard
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierAccessConfigurator
+      - SyndicateResearchSpecifierDoorElectronics
+      - SyndicateResearchSpecifierMultitool
+      - SyndicateResearchSpecififierForensicScanner
+      - SyndicateResearchSpecifierIngotGold
+      - SyndicateResearchSpecifierSyndicateIDCard
+      - SyndicateResearchSpecifierIDComputerCircuitboard
+      - SyndicateResearchSpecifierJawsOfLife
+    researchUnlockId: UplinkAccessHijacker
+    researchAnnouncementString: research-announcement-access-hijacker
+  # Orbitra edit end
 
 - type: entity
   parent: IDCardStandard
@@ -93,6 +108,21 @@
     heldPrefix: silver
   - type: PresetIdCard
     job: HeadOfPersonnel
+  # Orbitra edit start
+  # Цель для исследования Синдиката (заменяет планшет главы персонала).
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierMaterialBiomass
+      - SyndicateResearchSpecifierStationAiCircuitboard
+      - SyndicateResearchSpecifierAnimalCube
+      - SyndicateResearchSpecififierForensicScanner
+      - SyndicateResearchSpecifierHandheldHealthAnalyzer
+      - SyndicateResearchSpecifierClothingEyesHudDiagnostic
+      - SyndicateResearchSpecifierClothingEyesHudMedical
+      - SyndicateResearchSpecifierSprayPainter
+    researchUnlockId: UplinkPersonaHologramGenerator
+    researchAnnouncementString: research-announcement-persona-hologram-generator
+  # Orbitra edit end
 
 - type: entity
   parent: IDCardStandard

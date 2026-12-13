@@ -42,4 +42,12 @@ public sealed partial class CargoAccountPrototype : IPrototype
     /// </summary>
     [DataField]
     public EntProtoId AcquisitionSlip;
+
+    // Orbitra edit start
+    /// <summary>
+    /// Should this account show up on station consoles?
+    /// </summary>
+    [DataField]
+    public bool Invisible;
+    // Orbitra edit end
 }

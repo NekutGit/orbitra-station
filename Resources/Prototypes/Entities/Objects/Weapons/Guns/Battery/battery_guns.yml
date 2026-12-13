@@ -770,6 +770,20 @@
     flavorKind: station-event-random-sentience-flavor-inanimate
     weight: 0.0002 # 5,000 times less likely than 1 regular animal
     # not putting a BlockMovement component here cause that's funny.
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierClothingHandsGlovesCombat
+      - SyndicateResearchSpecifierPowerDrill
+      - SyndicateResearchSpecifierWeaponLaserSvalinn
+      - SyndicateResearchSpecifierPlasmaTank
+      - SyndicateResearchSpecifierScalpel
+      - SyndicateResearchSpecifierClothingEyesHudDiagnostic
+      - SyndicateResearchSpecifierWireBrush
+    researchUnlockId: UplinkSyndicateTacticalLaser
+    researchAnnouncementString: research-announcement-syndicate-tactical-laser
+  # Orbitra edit end
 
 - type: entity
   name: advanced laser pistol
@@ -810,6 +824,21 @@
     tags:
     - Sidearm
     - LaserWeapon
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierFireBomb
+      - SyndicateResearchSpecifierTurboItemRechargerCircuitboard
+      - SyndicateResearchSpecifierClothingOuterSuitAtmosFire
+      - SyndicateResearchSpecifierStunBaton
+      - SyndicateResearchSpecifierWeaponDisabler
+      - SyndicateResearchSpecifierTankInternals
+      - SyndicateResearchSpecifierCautery
+      - SyndicateResearchSpecifierTorch
+    researchUnlockId: UplinkWeaponLaserIncinerator
+    researchAnnouncementString: research-announcement-weapon-laser-incinerator
+  # Orbitra edit end
 
 - type: entity
   name: C.H.I.M.P. handcannon
@@ -947,6 +976,21 @@
   - type: Battery
     maxCharge: 480
     startingCharge: 480
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierPowerCell
+      - SyndicateResearchSpecifierShellShotgun
+      - SyndicateResearchSpecifierWelder
+      - SyndicateResearchSpecifierSheetUranium
+      - SyndicateResearchSpecifierDefibrillator
+      - SyndicateResearchSpecifierRifleStock
+      - SyndicateResearchSpecifierSignalTrigger
+      - SyndicateResearchSpecifierFlash
+    researchUnlockId: UplinkSyndieEnergyShotgun
+    researchAnnouncementString: research-announcement-syndie-energy-shotgun
+  # Orbitra edit end
 
 - type: entity
   name: energy magnum
@@ -995,6 +1039,21 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 48
     autoRechargePauseTime: 10
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierSeismicCharge
+      - SyndicateResearchSpecifierMaterialGunpowder
+      - SyndicateResearchSpecifierImplanter
+      - SyndicateResearchSpecifierFlash
+      - SyndicateResearchSpecifierNodeScanner
+      - SyndicateResearchSpecifierGyroscopeMachineCircuitboard
+      - SyndicateResearchSpecifierMaterialCloth
+      - SyndicateResearchSpecifierModularGrenadePayload
+    researchUnlockId: UplinkWeaponLaserTaipanRevolver
+    researchAnnouncementString: research-announcement-weapon-laser-taipan
+  # Orbitra edit end
 
 - type: entity
   name: temperature gun

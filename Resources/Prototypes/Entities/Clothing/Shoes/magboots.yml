@@ -66,6 +66,21 @@
   - type: StealTarget
     stealGroup:
     - ClothingShoesBootsMagAdv
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierClothingShoesBootsCombat
+      - SyndicateResearchSpecifierJetpack
+      - SyndicateResearchSpecifierClothingOuterArmor
+      - SyndicateResearchSpecifierWeaponDisabler
+      - SyndicateResearchSpecifierSprayPainter
+      - SyndicateResearchSpecifierClothingShoesBootsMagboots
+      - SyndicateResearchSpecifierHydroponicsToolScythe
+      - SyndicateResearchSpecifierMechEquipmentGrabber
+    researchUnlockId: UplinkClothingShoesBootsMagSyndieAdvanced
+    researchAnnouncementString: research-announcement-clothing-shoes-boots-mag-syndie-advanced
+  # Orbitra edit end
 
 - type: entity
   parent: [ClothingShoesBootsMagBase]

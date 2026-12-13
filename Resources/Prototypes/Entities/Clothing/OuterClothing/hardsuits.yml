@@ -466,6 +466,21 @@
     stealGroup:
     - ClothingOuterHardsuitRd
     - HeadHardsuit
+  # Orbitra edit start
+  # Цель для исследования Синдиката.
+  - type: SyndicateResearchTarget
+    syndicateResearchSpecifiers:
+      - SyndicateResearchSpecifierSheetUranium
+      - SyndicateResearchSpecifierBaseBallBat
+      - SyndicateResearchSpecifierStunBaton
+      - SyndicateResearchSpecifierFlash
+      - SyndicateResearchSpecifierDefibrillator
+      - SyndicateResearchSpecifierSpearPlasma
+      - SyndicateResearchSpecifierFireAxe
+      - SyndicateResearchSpecifierPickaxe
+    researchUnlockId: UplinkClothingOuterHardsuitUltima
+    researchAnnouncementString: research-announcement-clothing-outer-hardsuit-ultima
+  # Orbitra edit end
 
 #Head of Security's Hardsuit
 - type: entity

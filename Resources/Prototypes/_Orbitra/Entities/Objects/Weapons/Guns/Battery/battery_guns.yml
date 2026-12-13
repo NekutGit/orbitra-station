@@ -1,0 +1,239 @@
+- type: entity
+  name: syndicate tactical laser pistol
+  parent: [BaseWeaponPowerCellSmall, BaseSyndicateContraband]
+  id: WeaponLaserSyndicateTacticalLaser
+  description: A sleek and shiny tactical laser pistol developed by the Syndicate. It has a Plasteel grip with Plastitanium coating. On the side is a blurry image of a Syndicate Operative and a Captain. The Captain is dead and the Syndicate Operative is striking a heroic pose. On closer inspection is that...Crayon...? Whoever made that definitely isn't the next Picasso.
+  components:
+  - type: Sprite
+    sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicatelaserpistol.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-unshaded-4
+      map: ["enum.GunVisualLayers.MagUnshaded"]
+      shader: unshaded
+  - type: Item
+    shape:
+    - 0,0,1,0
+    - 0,1,0,1
+    storedOffset: 0,-7
+    sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicatelaserpistol.rsi
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: true
+  - type: Tag
+    tags:
+    - Sidearm
+    - LaserWeapon
+  - type: BatteryAmmoProvider
+    proto: RedLaser
+    fireCost: 50
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: Magazine
+        startingItem: PowerCellHyper
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        whitelist:
+          tags:
+            - PowerCell
+            - PowerCellSmall
+
+- type: entity
+  name: taipan energy revolver
+  parent: [ BaseSyndicateContraband, BaseWeaponBatterySmall ]
+  id: WeaponLaserTaipanRevolver
+  description: An energy revolver that feels way too heavy for how small it is. It's covered in warning signage. What the hell did they put in this? 5 bricks of C-4? Oh wait...There's a tag that says "Made with 5 bricks of C-4"...This has to be incredibly unstable.
+  components:
+  - type: Sprite
+    sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicate-taipan-revolver.rsi
+    state: icon
+  - type: Item
+    shape:
+      - 0,0,1,0
+      - 0,1,0,1
+    storedOffset: 0,-7
+    sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicate-taipan-revolver.rsi
+  - type: Damageable
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 5
+        behaviors:
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+            params:
+              volume: -4
+        - !type:SpawnEntitiesBehavior
+          spawn:
+            WeaponLaserTaipanRevolverExploding:
+              min: 1
+              max: 1
+          transferForensics: true
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 10
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 5
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 2
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      collection: MetalThud
+  - type: Gun
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+  - type: BatteryAmmoProvider
+    proto: BulletLaserTaipan  # Starlight - Hitscan
+    fireCost: 75
+
+- type: entity
+  name: taipan energy revolver # Version that blows up, I know this *technically* isnt a gun but I mean it kinda is
+  parent: [ BaseSyndicateContraband, BaseItem ]
+  id: WeaponLaserTaipanRevolverExploding
+  description: Now it's extremely unstable! Those 5 bricks of C-4 can't be doing it any favors! Fuckin' RUN!!!
+  categories: [ HideSpawnMenu ] # We, yes we, are NOT that stupid enough to let people accidentally spawn a "gun" that will blow up in 5 seconds
+  components:
+  - type: Sprite
+    sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicate-taipan-revolver.rsi
+    state: base-on
+  - type: Item
+    shape:
+      - 0,0,1,0
+      - 0,1,0,1
+    storedOffset: 0,-7
+    sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicate-taipan-revolver.rsi
+  - type: TriggerOnSpawn
+  - type: TimerTrigger
+    delay: 6
+    beepSound:
+      path: /Audio/_Orbitra/Effects/fuze.ogg
+      params:
+        volume: 1
+    beepInterval: 1
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 50
+    intensitySlope: 125
+    totalIntensity: 1000
+  - type: ExplodeOnTrigger
+    keysIn:
+      - timer
+
+- type: entity
+  name: incinerator overcharged energy SMG
+  parent: [BaseWeaponBattery, BaseSyndicateContraband]
+  id: WeaponLaserIncinerator
+  description: A wise man once said. Nanotrasen fears no man. But the one who wields this beauty...? They scare them...
+  components:
+    - type: Appearance
+    - type: Sprite
+      sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicateflamesmg.rsi
+      layers:
+        - state: base
+          map: ["enum.GunVisualLayers.Base"]
+        - state: laser
+        - state: laser-unshaded-0
+          map: ["enum.GunVisualLayers.MagUnshaded"]
+          shader: unshaded
+    - type: Clothing
+      sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicateflamesmg.rsi
+    - type: MagazineVisuals
+      magState: laser
+      steps: 6
+      zeroVisible: false
+    - type: Gun
+      fireRate: 10
+      minAngle: 20
+      maxAngle: 40
+      angleIncrease: 2.5
+      selectedMode: FullAuto
+      availableModes:
+        - FullAuto
+      soundGunshot:
+        path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+        params:
+          volume: -2
+    - type: BatteryAmmoProvider
+      proto: BulletEnergyIncineratorLaser
+      fireCost: 2.5
+    - type: BatteryWeaponFireModes
+      fireModes:
+        - proto: BulletEnergyIncineratorLaser
+          fireCost: 2.5
+        - proto: BulletEnergyIncineratorDisabler
+          fireCost: 2.5
+    - type: Item
+      size: Large
+      shape:
+        - 0,0,3,1
+      #sprite: _Orbitra/Objects/Weapons/Guns/Battery/energy_smg.rsi
+      #heldPrefix: energy
+    #- type: GunRequiresWield #remove when inaccuracy on spreads is fixed
+    - type: Battery
+      maxCharge: 250
+      startingCharge: 250
+
+
+- type: entity
+  name: ultra-versatile laser shotgun
+  parent: [BaseWeaponBattery, BaseGunWieldable, BaseSyndicateContraband]
+  id: WeaponSyndieEnergyShotgun
+  description: How many shots can an energy shotgun shoot since an energy shotgun can shoot shots? This is exactly the question Scientists over at the Syndicate decided to ask themselves! Answer; a lot.
+  components:
+    - type: Sprite
+      sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicate-energy-shotgun.rsi
+      layers:
+        - state: base
+          map: ["enum.GunVisualLayers.Base"]
+        - state: mag-unshaded-4
+          map: ["enum.GunVisualLayers.MagUnshaded"]
+          shader: unshaded
+    - type: MagazineVisuals
+      magState: mag
+      steps: 5
+      zeroVisible: false
+    - type: Appearance
+    - type: Clothing
+      sprite: _Orbitra/Objects/Weapons/Guns/Battery/syndicate-energy-shotgun.rsi
+    - type: Gun
+      fireRate: 1
+      soundGunshot:
+        path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+    - type: BatteryAmmoProvider
+      proto: BulletSyndieEnergyShotgunBuckshotSpread
+      fireCost: 60 #Starlight
+    - type: BatteryWeaponFireModes
+      fireModes:
+        - proto: BulletSyndieEnergyShotgunBuckshotSpread
+          fireCost: 60
+        - proto: BulletSyndieEnergyShotgunBeanbag
+          fireCost: 45
+        - proto: BulletSyndieEnergyShotgunSlug
+          fireCost: 60
+        - proto: BulletSyndieEnergyShotgunBuckshotIncendiarySpread
+          fireCost: 90
+        - proto: BulletSyndieEnergyShotgunBuckshotUraniumSpread
+          fireCost: 90
+    - type: BatterySelfRecharger
+      autoRechargeRate: 3
+    - type: Item
+      size: Large
+      sprite: Objects/Weapons/Guns/Battery/inhands_64x.rsi
+      heldPrefix: energy
+    - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
+    - type: Battery
+      maxCharge: 540
+      startingCharge: 540
