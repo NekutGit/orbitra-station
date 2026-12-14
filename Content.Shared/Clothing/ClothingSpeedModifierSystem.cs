@@ -70,8 +70,11 @@ public sealed partial class ClothingSpeedModifierSystem : EntitySystem
         if (!args.CanInteract || !args.CanAccess)
             return;
 
-        var walkModifierPercentage = MathF.Round((1.0f - component.WalkModifier) * 100f, 1);
-        var sprintModifierPercentage = MathF.Round((1.0f - component.SprintModifier) * 100f, 1);
+        // Orbitra edit start - учитываем модификаторы скорости вложенных бронепластин при осмотре одежды.
+        var (walkModifier, sprintModifier) = GetClothingSpeedExamineModifiers(uid, component.WalkModifier, component.SprintModifier);
+        var walkModifierPercentage = MathF.Round((1.0f - walkModifier) * 100f, 1);
+        var sprintModifierPercentage = MathF.Round((1.0f - sprintModifier) * 100f, 1);
+        // Orbitra edit end
 
         if (walkModifierPercentage == 0.0f && sprintModifierPercentage == 0.0f)
             return;

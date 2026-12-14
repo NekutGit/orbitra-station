@@ -89,9 +89,14 @@ public sealed partial class RespiratorSystem : EntitySystem
             if (_mobState.IsDead(uid))
                 continue;
 
+            // Orbitra added start - позволяем системам статусов блокировать дыхание без жёсткой связи с респиратором.
+            var canBreathe = new CanBreatheEvent();
+            RaiseLocalEvent(uid, ref canBreathe);
+            // Orbitra added end
+
             UpdateSaturation(uid, -(float)respirator.UpdateInterval.TotalSeconds, respirator);
 
-            if (!_mobState.IsIncapacitated(uid)) // cannot breathe in crit.
+            if (!canBreathe.Cancelled && !_mobState.IsIncapacitated(uid)) // Orbitra-Edit - cannot breathe in crit.
             {
                 switch (respirator.Status)
                 {
@@ -106,7 +111,7 @@ public sealed partial class RespiratorSystem : EntitySystem
                 }
             }
 
-            if (respirator.Saturation < respirator.SuffocationThreshold)
+            if (canBreathe.Cancelled || respirator.Saturation < respirator.SuffocationThreshold) // Orbitra-Edit
             {
                 if (_gameTiming.CurTime >= respirator.LastGaspEmoteTime + respirator.GaspEmoteCooldown)
                 {
@@ -443,6 +448,14 @@ public record struct SuffocationEvent;
 /// </summary>
 [ByRefEvent]
 public record struct StopSuffocatingEvent;
+
+// Orbitra added start - хук проверки разрешения на дыхание для систем Orbitra.
+/// <summary>
+/// Поднимается перед вдохом или выдохом респиратора, позволяя другим системам заблокировать дыхание.
+/// </summary>
+[ByRefEvent]
+public record struct CanBreatheEvent(bool Cancelled = false);
+// Orbitra added end
 
 /// <summary>
 /// An event raised to inhalation handlers that asks them nicely to simulate what it would be like to metabolize

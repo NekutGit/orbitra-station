@@ -149,11 +149,18 @@ namespace Content.Shared.Hands
     {
         public EntityUid BlockingEntity;
         public EntityUid User;
+        // Orbitra added start - позволяем различать базовые и дополнительные виртуальные предметы.
+        public EntityUid VirtualItem;
+        public bool Handled;
+        // Orbitra added end
 
-        public VirtualItemDeletedEvent(EntityUid blockingEntity, EntityUid user)
+        public VirtualItemDeletedEvent(EntityUid blockingEntity, EntityUid user, EntityUid virtualItem = default) // Orbitra-Edit
         {
             BlockingEntity = blockingEntity;
             User = user;
+            // Orbitra added start
+            VirtualItem = virtualItem;
+            // Orbitra added end
         }
     }
 

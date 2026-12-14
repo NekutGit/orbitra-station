@@ -10,6 +10,9 @@
   - type: Handcuff
     cuffedRSI: Objects/Misc/handcuffs.rsi
     bodyIconState: body-overlay
+  # Orbitra added start - замок наручников с требованием ключа СБ для быстрого и безопасного снятия.
+  - type: OrbitraHandcuffLock
+  # Orbitra added end
   - type: Sprite
     sprite: Objects/Misc/handcuffs.rsi
     state: handcuff
@@ -155,6 +158,10 @@
     cuffTime: 10
     uncuffTime: 10
     stunBonus: 4
+  # Orbitra added start - смирительная рубашка не использует замок металлических наручников.
+  - type: OrbitraHandcuffLock
+    enabled: false
+  # Orbitra added end
   - type: Sprite
     sprite: Clothing/OuterClothing/Misc/straight_jacket.rsi
     state: icon

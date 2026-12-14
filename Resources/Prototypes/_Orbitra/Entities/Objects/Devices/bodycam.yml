@@ -1,0 +1,77 @@
+- type: entity
+  parent: [BaseItem, BaseSecurityContraband]
+  id: BaseHandheldCamera
+  name: body camera
+  description: A wearable security bodycam that transmits live video to the surveillance network.
+  abstract: true
+  components:
+  - type: StationAiVision
+    range: 2
+  - type: Item
+    sprite: _Orbitra/Objects/Devices/handheld_camera.rsi
+    size: Small
+  - type: Sprite
+    state: icon
+    sprite: _Orbitra/Objects/Devices/handheld_camera.rsi
+  - type: Clothing
+    quickEquip: true
+    slots:
+    - neck
+  - type: Eye
+  - type: UserInterface
+    interfaces:
+      enum.SurveillanceCameraSetupUiKey.Camera:
+        type: SurveillanceCameraSetupBoundUi
+  - type: DeviceNetwork
+    deviceNetId: Wired
+    receiveFrequencyId: SurveillanceCameraHandheld
+    transmitFrequencyId: SurveillanceCamera
+    prefix: device-address-prefix-camera
+  - type: WiredNetwork
+  - type: SurveillanceCamera
+    networkSet: true
+    useEntityNameAsCameraId: true
+    setupAvailableNetworks:
+    - SurveillanceCameraHandheld
+    - SurveillanceCameraSecurity
+    - SurveillanceCamera
+  - type: RadioMicrophone
+    broadcastChannel: Security
+    listenRange: 1
+  - type: RadioSpeaker
+    channels:
+    - Security
+  - type: Speech
+    speechVerb: Robotic
+  - type: SpamEmitSound
+    minInterval: 90
+    maxInterval: 300
+    sound:
+      path: /Audio/Machines/timer.ogg
+      params:
+        volume: -8
+        maxDistance: 10
+        variation: 0.05
+
+- type: entity
+  id: HandheldCamera
+  parent: BaseHandheldCamera
+  suffix: HandHeld
+
+- type: entity
+  parent: BaseHandheldCamera
+  id: MasterHandheldCamera
+  name: master body camera
+  description: An upgraded wearable bodycam with integrated security radio and whistle.
+  components:
+  - type: Item
+    sprite: _Orbitra/Objects/Devices/master_handheld_camera.rsi
+    size: Small
+  - type: Sprite
+    state: icon
+    sprite: _Orbitra/Objects/Devices/master_handheld_camera.rsi
+  - type: UseDelay
+    delay: 2
+  - type: EmitSoundOnUse
+    sound:
+      collection: BaseWhistle

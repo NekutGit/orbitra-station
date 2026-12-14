@@ -37,7 +37,10 @@ public abstract partial class SharedArmorSystem : EntitySystem
         if (TryComp<MaskComponent>(ent, out var mask) && mask.IsToggled)
             return;
 
-        foreach (var armorCoefficient in ent.Comp.Modifiers.Coefficients)
+        // Orbitra edit start - учитываем максимальный коэффициент между одеждой и бронепластинами.
+        var modifiers = GetArmorExamineModifiers(ent.Owner, ent.Comp.Modifiers);
+        foreach (var armorCoefficient in modifiers.Coefficients)
+        // Orbitra edit end
         {
             args.Args.DamageModifiers.Coefficients[armorCoefficient.Key] = args.Args.DamageModifiers.Coefficients.TryGetValue(armorCoefficient.Key, out var coefficient) ? coefficient * armorCoefficient.Value : armorCoefficient.Value;
         }
@@ -47,6 +50,11 @@ public abstract partial class SharedArmorSystem : EntitySystem
     {
         if (TryComp<MaskComponent>(uid, out var mask) && mask.IsToggled)
             return;
+
+        // Orbitra edit start - при наличии бронепластин внутри одежды применяем максимальную защиту без суммирования.
+        if (TryApplyOrbitraArmorWithPlates(uid, component.Modifiers, args.Args))
+            return;
+        // Orbitra edit end
 
         args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage, component.Modifiers);
     }
@@ -65,7 +73,9 @@ public abstract partial class SharedArmorSystem : EntitySystem
         if (!args.CanInteract || !args.CanAccess || !component.ShowArmorOnExamine)
             return;
 
-        var examineMarkup = GetArmorExamine(component.Modifiers);
+        // Orbitra edit start - объединяем защиту одежды с модификаторами (например, бронепластинами) при осмотре.
+        var examineMarkup = GetArmorExamine(GetArmorExamineModifiers(uid, component.Modifiers));
+        // Orbitra edit end
 
         var ev = new ArmorExamineEvent(examineMarkup);
         RaiseLocalEvent(uid, ref ev);

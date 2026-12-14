@@ -299,7 +299,13 @@ namespace Content.Shared.Cuffs
 
             if (!args.Cancelled)
             {
+                // Orbitra edit start - фиксируем наличие ключа и наносим урон при успешном снятии наручников без ключа.
+                var hadCuff = component.Container.ContainedEntities.Contains(used);
+                var usedKey = IsHoldingHandcuffKey(user);
                 Uncuff(target, user, used, component);
+                if (hadCuff && !component.Container.ContainedEntities.Contains(used))
+                    OnOrbitraManualUncuffCompleted(target, user, used, usedKey);
+                // Orbitra edit end
             }
             else
             {
@@ -630,7 +636,10 @@ namespace Content.Shared.Cuffs
                 return;
             }
 
-            var ev = new ModifyUncuffDurationEvent(user, target, isOwner ? cuff.Comp.BreakoutTime : cuff.Comp.UncuffTime);
+            // Orbitra edit start - учитываем ключ службы безопасности при расчёте длительности снятия наручников.
+            var baseDuration = GetOrbitraUncuffDuration(user, (cuff.Owner, cuff.Comp), isOwner);
+            var ev = new ModifyUncuffDurationEvent(user, target, baseDuration);
+            // Orbitra edit end
             RaiseLocalEvent(user, ref ev);
             var uncuffTime = ev.Duration;
 

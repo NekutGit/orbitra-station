@@ -70,6 +70,7 @@
     - SurveillanceCameraGeneral
     - SurveillanceCameraMedical
     - SurveillanceCameraCommand
+    - SurveillanceCameraHandheld # Orbitra-Edit - подсеть носимых бодикамер.
 
 - type: entity
   parent: SurveillanceCameraRouterBase

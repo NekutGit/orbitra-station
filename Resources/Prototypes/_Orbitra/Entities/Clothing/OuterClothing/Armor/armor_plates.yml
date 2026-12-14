@@ -1,0 +1,104 @@
+- type: entity
+  parent: BaseItem
+  id: BaseArmorPlate
+  abstract: true
+  components:
+  - type: Item
+    sprite: _Orbitra/Clothing/OuterClothing/Armor/armor_plates.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Shield
+  - type: ExaminableDamage
+    messages: WindowMessages
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassCrack
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassCrack
+    - trigger:
+        !type:DamageTrigger
+        damage: 55
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassCrack
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassCrack
+    - trigger:
+        !type:DamageTrigger
+        damage: 90
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassCrack
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# Blunt and Slash
+- type: entity
+  parent: BaseArmorPlate
+  id: ArmorPlateBluntSlash
+  name: blunt/slash armor plate
+  description: A dense composite armor plate shaped to deflect heavy blows and blades when tucked inside clothing.
+  components:
+  - type: Sprite
+    sprite: _Orbitra/Clothing/OuterClothing/Armor/armor_plates.rsi
+    state: blunt_slash
+  - type: ArmorPlateItem
+    maxDurability: 100
+    walkSpeedModifier: 0.95
+    sprintSpeedModifier: 0.95
+    absorptionRatios:
+      Blunt: 0.7
+      Slash: 0.7
+    absorptionAmount:
+      Blunt: 6
+      Slash: 6
+      Piercing: 3
+
+# Pierce
+- type: entity
+  parent: BaseArmorPlate
+  id: ArmorPlatePierce
+  name: pierce armor plate
+  description: A hardened ballistic armor plate designed to stop bullets and piercing impacts when tucked inside clothing.
+  components:
+  - type: Sprite
+    sprite: _Orbitra/Clothing/OuterClothing/Armor/armor_plates.rsi
+    state: pierce
+  - type: ArmorPlateItem
+    maxDurability: 100
+    walkSpeedModifier: 0.95
+    sprintSpeedModifier: 0.95
+    absorptionRatios:
+      Piercing: 0.7
+    absorptionAmount:
+      Blunt: 2
+      Slash: 4
+      Piercing: 12

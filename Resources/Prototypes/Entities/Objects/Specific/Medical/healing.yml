@@ -268,13 +268,19 @@
       state: tourniquet
     - type: Item
       heldPrefix: tourniquet
+    # Orbitra added start - временная стабилизация внутреннего кровотечения.
+    - type: OrbitraTraumaDressing
+      treatment: Bandaged
+    # Orbitra added end
     - type: Healing
       damageContainers:
         - Biological
       damage:
         types:
-          Blunt: 5 # Tourniquets HURT
-          Asphyxiation: 5 # Essentially Stopping all blood reaching a part of your body
+        # Orbitra edit start
+          Slash: -5
+          Piercing: -5
+        # Orbitra edit end
       bloodlossModifier: -10 # Tourniquets stop bleeding
       delay: 0.5
       healingBeginSound:

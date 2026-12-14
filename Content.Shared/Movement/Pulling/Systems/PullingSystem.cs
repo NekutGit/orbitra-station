@@ -1,3 +1,8 @@
+// Orbitra added start - хуки системы захвата
+using Content.Shared._Orbitra.Grab;
+using Content.Shared._Orbitra.Grab.Components;
+using Content.Shared._Orbitra.Grab.Events;
+// Orbitra added end
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
@@ -245,6 +250,11 @@ public sealed partial class PullingSystem : EntitySystem
 
     private void OnVirtualItemDeleted(EntityUid uid, PullerComponent component, VirtualItemDeletedEvent args)
     {
+        // Orbitra added start - обработчики дополнительных виртуальных предметов могут перехватить удаление.
+        if (args.Handled)
+            return;
+        // Orbitra added end
+
         // If client deletes the virtual hand then stop the pull.
         if (component.Pulling == null)
             return;
@@ -311,8 +321,11 @@ public sealed partial class PullingSystem : EntitySystem
 
         var entity = args.Entity;
 
-        if (!_blocker.CanMove(entity))
+        // Orbitra edit start - при крепком захвате ввод движения должен доходить до логики попытки вырваться.
+        if (!_blocker.CanMove(entity) &&
+            (!TryComp<GrabbedComponent>(uid, out var grabbed) || grabbed.Stage < GrabStage.Hard))
             return;
+        // Orbitra edit end
 
         TryStopPull(uid, component, user: uid);
     }
@@ -484,6 +497,14 @@ public sealed partial class PullingSystem : EntitySystem
 
         if (pullable.Comp.Puller == pullerUid)
         {
+            // Orbitra added start - позволяем системе захвата обработать повторное переключение тяги без сброса.
+            var ev = new PullToggleAttemptEvent(pullerUid);
+            RaiseLocalEvent(pullable.Owner, ref ev, true);
+
+            if (ev.Handled)
+                return ev.Result;
+            // Orbitra added end
+
             return TryStopPull(pullable, pullable.Comp);
         }
 

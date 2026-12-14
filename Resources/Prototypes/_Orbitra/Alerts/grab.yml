@@ -1,0 +1,29 @@
+- type: alert
+  id: OrbitraGrabbed
+  icons:
+  - sprite: /Textures/_Orbitra/Interface/Alerts/grab.rsi
+    state: grabbed-soft
+  - sprite: /Textures/_Orbitra/Interface/Alerts/grab.rsi
+    state: grabbed-hard
+  - sprite: /Textures/_Orbitra/Interface/Alerts/grab.rsi
+    state: grabbed-choke
+  clickEvent: !type:StopBeingPulledAlertEvent
+  name: alerts-grabbed-name
+  description: alerts-grabbed-desc
+  minSeverity: 1
+  maxSeverity: 3
+
+- type: alert
+  id: OrbitraGrabbing
+  icons:
+  - sprite: /Textures/_Orbitra/Interface/Alerts/grab.rsi
+    state: grab-soft
+  - sprite: /Textures/_Orbitra/Interface/Alerts/grab.rsi
+    state: grab-hard
+  - sprite: /Textures/_Orbitra/Interface/Alerts/grab.rsi
+    state: grab-choke
+  clickEvent: !type:StopPullingAlertEvent
+  name: alerts-grabbing-name
+  description: alerts-grabbing-desc
+  minSeverity: 1
+  maxSeverity: 3

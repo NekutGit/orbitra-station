@@ -1,0 +1,15 @@
+- type: entity
+  parent: [BaseItem, BaseSecurityContraband]
+  id: OrbitraHandcuffKey
+  name: handcuff key
+  description: A small metallic security key used to quickly and safely unlock handcuffs.
+  components:
+  - type: Sprite
+    sprite: _Orbitra/Objects/Misc/cuff_keys.rsi
+    state: keys
+  - type: Item
+    size: Tiny
+  - type: OrbitraHandcuffKey
+  - type: Tag
+    tags:
+    - SecBeltEquip

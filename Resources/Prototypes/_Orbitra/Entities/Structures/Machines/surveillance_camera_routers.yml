@@ -1,0 +1,9 @@
+- type: entity
+  parent: SurveillanceCameraRouterBase
+  id: SurveillanceCameraRouterHandheld
+  name: bodycam camera router
+  description: A surveillance camera router dedicated to handheld bodycams.
+  suffix: Handheld
+  components:
+  - type: SurveillanceCameraRouter
+    subnetFrequency: SurveillanceCameraHandheld
